@@ -124,24 +124,30 @@ Consider a data set containing two features, age and income. Where age ranges fr
 
 ## Methods of normalizing data
 Several approaches for normalization
-    
-1) Simple Feature scaling
-
+1. *Simple Feature scaling*
 Divides each value by the maximum value for that feature. This makes the new values range between zero and one.
-
+```
 x_new = x_old / x_max
-
-2) Min-Max
-
+```
+```
+df["length] = df["length"]/df["length"].max()
+```
+2. **Min-Max**
 The resulting new values range between zero and one
-
+```
 x_new = (x_old - x_min) / (x_max - x_min)
-
-3) Z-score or standard score
-
+```
+```
+df["length] = (df["length"] - ["length"].min())/(df["length"].max() - ["length"].min())
+```
+3. **Z-score or standard score**
 The resulting values hover around zero, and typically range between negative three and positive three but can be higher or lower
-
+```
 x_new = (x_old - mu)/ sigma
-
+```
 * mu: the avarage of the feature
 * sigma: the standard deviation 
+
+```
+df["length] = (df["length"] - ["length"].mean())/df["length"].std()
+```
