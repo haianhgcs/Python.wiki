@@ -16,3 +16,17 @@ In Python, we usually perform operations along columns. Each row of the column r
 * What is missing value?
 * Missing values occur when no data value is stored for a variable (feature) in an observation.
 * Could be represented as "?", "N/A", 0 or just a blank cell
+## How to deal with missing data?
+* **Check with the data collection source**
+    * check if the person or group that collected the data can go back and find what the actual value should be
+* **Drop the missing values** 
+    * drop the variable
+    * drop the data entry - If you don't have a lot of observations with missing data, usually dropping the particular entry is the best.
+* **Replace the missing values** -  If you're removing data, you want to look to do something that has the least amount of impact. Replacing data is better since no data is wasted. However, it is less accurate since we need to replace missing data with a guess of what the data should be.
+    * replace it with an average (of similar datapoints) 
+        *  An example, suppose we have some entries that have missing values for the normalized losses column and the column average for entries with data is 4500.  While there is no way for us to get an accurate guess of what the missing value is under the normalized losses column should have been, you can approximate their values using the average value of the column 4500.
+    * replace it by frequency
+        *  But what if the values cannot be averaged as with categorical variables? For a variable like fuel type, there isn't an average fuel type since the variable values are not numbers. In this case, one possibility is to try using the mode, the most common like gasoline.
+    * replace it based on other functions
+        *  This is usually because the data gathered knows something additional about the missing data. For example, he may know that the missing values tend to be old cars and the normalized losses of old cars are significantly higher than the average vehicle
+* Leave it as missing data
