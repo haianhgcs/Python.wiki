@@ -29,3 +29,22 @@ path="C:\Windows\...\automobile.csv"
 df.to_csv(path)
 ```
 # Importing/Exporting to different formats in Python
+|Data Format | Read | Save|
+|---|---|---|
+|csv|pd.read_csv()|df.to_csv()|
+|json|pd.read_json()|df.to_json()|
+|Excel|pd.read_excel()|df.to_hdf()|
+|s1l|pd.read_sql()|df.to_sql()|
+# Basic insights from the data
+* Understand your data before you begin any analysis
+* Should check:
+    * Data Types
+    * Data Distribution
+* Locate potential issues with the data
+# Basic Insights of Dataset - Data Types
+|Pandas Type|Native Python Type|Description|
+|---|---|---|
+|object|string|numbers and strings|
+|int64|int|Numeric characters|
+|float64|float|Numeric characters with decimals|
+|datetime64, timedelta[ns]|N/A (but see datetime module in Python's standard library)|time data|
