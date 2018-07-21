@@ -33,14 +33,14 @@ In Python, we usually perform operations along columns. Each row of the column r
         *  This is usually because the data gathered knows something additional about the missing data. For example, he may know that the missing values tend to be old cars and the normalized losses of old cars are significantly higher than the average vehicle
 * Leave it as missing data
 ## Drop missing Values dataframes.dropna()
-```
+```python
 df.dropna(axis=0) // drops the entire row
 df.dropna(axis=1) // drops the entire column
 df.dropna(subset=["price"], axis=0, inplace = True) // Allows the modification to be done on the data set directly, means writes the result back into the data frame. Equal to below line of code
 df = df.dropna(subset=["Price"], axis=0)
 ```
 ## Replace missing Values df.replace(missing_value, new_value)
-```
+```python
 # Replace missing value by average value
 mean = df["normalized-looses"].mean()
 df["normalized-losses"].replace(np.nan, mean)
@@ -59,7 +59,7 @@ df["normalized-losses"].replace(np.nan, mean)
 * For example, people may use different expressions to represent New York City, such as **New york**, **NY**, **N.Y.**, and **New York**. Sometimes, this unclean data is a good thing to see. For example, if you're looking at the different ways people tend to write New York, then this is exactly the data that you want. Or if you're looking for ways to spot fraud, perhaps writing N.Y. is more likely to predict an anomaly than if someone wrote out New York in full. But perhaps more often than not, we just simply want to treat them all as the same entity or format to make statistical analyses easier down the road.
 ## Applying calculations to an entire column
 * Convert "mpg" (city-miles per gallon) to "L/100km" (city-liters per 100 kilometers) in Car dataset
-```
+```python
 df["city-mpg"] = 235/df["city-mpg"]
 df.rename(columns={"city_mpg":"city-L/100km"}, inplace=True)
 ```
@@ -76,7 +76,7 @@ To identify data types:
 To convert data types:
     * Use dataframe.astype() to convert data type
 Example: convert data type to integer in column "price"
-```
+```python
 df["price"] = df["price"].astype("int")   // using int for the price column
 df["price"] = df["price"].astype("float") // using float for the price column
 ```
@@ -126,29 +126,29 @@ Consider a data set containing two features, age and income. Where age ranges fr
 Several approaches for normalization
 1. *Simple Feature scaling*
 Divides each value by the maximum value for that feature. This makes the new values range between zero and one.
-```
+```python
 x_new = x_old / x_max
 ```
-```
+```python
 df["length] = df["length"]/df["length"].max()
 ```
 2. **Min-Max**
 The resulting new values range between zero and one
-```
+```python
 x_new = (x_old - x_min) / (x_max - x_min)
 ```
-```
+```python
 df["length] = (df["length"] - ["length"].min())/(df["length"].max() - ["length"].min())
 ```
 3. **Z-score or standard score**
 The resulting values hover around zero, and typically range between negative three and positive three but can be higher or lower
-```
+```python
 x_new = (x_old - mu)/ sigma
 ```
 * mu: the avarage of the feature
 * sigma: the standard deviation 
 
-```
+```python
 df["length] = (df["length"] - ["length"].mean())/df["length"].std()
 ```
 
@@ -161,7 +161,7 @@ Example:
 
 |price|5000,10000,12000,12000|30000,31000|39000,44000,44500|
 |bins:|low|mid|high|
-```
+```python
 # Specify that we want three bins
 # But the function cut requires an extra bin, then we divice by 4
 binWidth = int((max(df["price"]) - min(df["price"]))/4 )
@@ -177,3 +177,51 @@ df['price_binned'] = pd.cut(df['price'], bins, labels=group_names)
 
 # Then user visualize to visual the distribution of the data after they've been divided into bins
 ```
+
+# Turning categorical variables into quantitative variables
+## Categorical Variables
+**Problem:**
+* Most statistical models cannot take in the objects/strings as input
+
+|Car|Fuel|...|
+|---|---|---|
+|A|gas|...|
+|B|diesel|...|
+|C|gas|...|
+|D|gas|...|
+
+## Categorical -> Numeric
+**Solution: "One-hot encoding"**
+* Add dummy variables for each unique category
+* Assign 0 or 1 in each category
+
+|Car|Fuel|...|gas|diesel|
+|---|---|---|---|---|
+|A|gas|...|1|0|
+|B|diesel|...|0|1|
+|C|gas|...|1|0|
+|D|gas|...|1|0|
+
+Dummy variables in Python pandas
+* Use pandas.get_dummies() method
+* Convert categorical variables to dummy variables (0 or 1)
+```python
+pd.get_dummies(df['fuel'])
+```
+Result
+
+|fuel|
+|---|
+|gas|
+|diesel|
+|gas|
+|gas|
+
+To
+
+|gas|diesel|
+|---|---|
+|1|0|
+|0|1|
+|1|0|
+|1|0|
