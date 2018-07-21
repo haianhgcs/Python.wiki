@@ -151,3 +151,29 @@ x_new = (x_old - mu)/ sigma
 ```
 df["length] = (df["length"] - ["length"].mean())/df["length"].std()
 ```
+
+# Binning
+* Binning: Grouping of values into "bins". For example, you can bin age into 0-5, 6-10, 11-15, and so on
+* Converts numeric into categorical variables. Sometimes this binning can improve accuracy of the predictive models
+* Group a set of numerical values into a set of "bin". Sometimes to have a better understanding of the data distribution
+Example:
+"price" is an feature range from 5,000 to 45,000, he wants to have a better representation of price
+
+|price|5000,10000,12000,12000|30000,31000|39000,44000,44500|
+|bins:|low|mid|high|
+```
+# Specify that we want three bins
+# But the function cut requires an extra bin, then we divice by 4
+binWidth = int((max(df["price"]) - min(df["price"]))/4 )
+
+# Build the bin array from min value to max value using above bin width
+bins = range(min(df["price"]), max(df["price"]), binwidth)
+
+# Create labels for each bin
+group_names = ['Low','Medium','High']
+
+# Create a column similar to the one with the group price of a car
+df['price_binned'] = pd.cut(df['price'], bins, labels=group_names)
+
+# Then user visualize to visual the distribution of the data after they've been divided into bins
+```
