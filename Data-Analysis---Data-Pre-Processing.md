@@ -80,3 +80,68 @@ Example: convert data type to integer in column "price"
 df["price"] = df["price"].astype("int")   // using int for the price column
 df["price"] = df["price"].astype("float") // using float for the price column
 ```
+# Data Normalization
+* Uniform the features value with different range
+**Example 1:**
+When we take a look at the used car data set, we notice in the data that the feature length ranges from 150-250, while feature width and height ranges from 50-100. We may want to normalize these variables so that the range of the values is consistent. This normalization can make some statistical analyses easier down the road.
+
+|length|width|height|
+|---|---|---|
+|168.8|64.1|48.8|
+|168.8|64.1|48.8|
+|171.2|65.5|52.4|
+|176.6|66.4|54.3|
+|177.3|66.3|53.1|
+
+By making the ranges consistent between variables, normalization enables a fair comparison between the different features, making sure they have the same impact. It is also important for computational reasons
+
+|scale|[150,250]|[50,100]|[50,100]|
+|impact|large|small|small|
+
+**Example 2:**
+Consider a data set containing two features, age and income. Where age ranges from 0-100, while income ranges from 0-20,000 and higher. Income is about 1,000 times larger than age and ranges from 20,000-500,000.When we do further analysis, like linear regression for example, the attribute income will intrinsically influence the result more due to its larger value. But this doesn't necessarily mean it is more important as a predictor. So, the nature of the data biases the linear regression model to weigh income more heavily than age.
+
+|age|income|
+|---|---|
+|20|100000|
+|30|20000|
+|40|500000|
+
+**Not-normaized**
+* "age" and "income" are in different range
+* hard to compare
+* "income" will influence the result more
+
+|age|income|
+|---|---|
+|0.2|0.2|
+|0.3|0.04|
+|0.4|1|
+
+**Normaized**
+* similar value range
+* similar intrinsic influence on analytical model
+
+## Methods of normalizing data
+Several approaches for normalization
+    
+1) Simple Feature scaling
+
+Divides each value by the maximum value for that feature. This makes the new values range between zero and one.
+
+x_new = x_old / x_max
+
+2) Min-Max
+
+The resulting new values range between zero and one
+
+x_new = (x_old - x_min) / (x_max - x_min)
+
+3) Z-score or standard score
+
+The resulting values hover around zero, and typically range between negative three and positive three but can be higher or lower
+
+x_new = (x_old - mu)/ sigma
+
+* mu: the avarage of the feature
+* sigma: the standard deviation 
