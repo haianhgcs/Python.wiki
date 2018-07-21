@@ -66,5 +66,60 @@ df.describe(include="all") // provides full summary statistics
 ```
 Get a concise summary of your DataFrame
 ```
-df.info() // show the top 30 rows and bottom 30 rows of the DataFrame
+df.info // show the top 30 rows and bottom 30 rows of the DataFrame
+```
+
+#Lab
+```
+# import pandas library
+import pandas as pd
+
+# read the online file by the URL provides above, and assign it to variable "df"
+path="https://archive.ics.uci.edu/ml/machine-learning-databases/autos/imports-85.data"
+df = pd.read_csv(path,header=None)
+
+# show the first 5 rows 
+df.head(5)
+
+# show the bottoms 10 rows 
+df.tail(10)
+
+# create headers list
+headers = ["symboling","normalized-losses","make","fuel-type","aspiration", "num-of-doors","body-style",
+         "drive-wheels","engine-location","wheel-base", "length","width","height","curb-weight","engine-type",
+         "num-of-cylinders", "engine-size","fuel-system","bore","stroke","compression-ratio","horsepower",
+         "peak-rpm","city-mpg","highway-mpg","price"]
+headers
+
+# Replace headers and recheck our data frame:
+df.columns = headers
+df.head(10)
+
+# Drop missing values along the column "price" as follows:
+df.dropna(subset=["price"], axis=0)
+
+# Find the name of the columns of the dataframe:
+df.columns
+
+# Save the dataset
+df.to_csv("automobile.csv")
+
+# check the data type of data frame "df" by .dtypes
+df.dtypes
+
+# get a statistical summary of each column, such as count, column mean value, column standard deviation, etc.
+df.describe() // summary of all numeric-typed (int, float) columns 
+df.describe(include = "all") // describe all the columns in "df"
+
+# You can select the columns of a data frame by indicating the name of each column. For example, you can select the three columns as follows:
+# dataframe[[' column 1 ',column 2', 'column 3'] ]
+# Where "column" is the name of the column, you can apply the method ".describe()" to get the statistics of those columns as follows:
+# dataframe[[' column 1 ',column 2', 'column 3'] ].describe()
+# Apply the method to ".describe()" to the columns 'length' and 'compression-ratio'.
+df[['length', 'compression-ratio']].describe()
+
+# look at the info of "df"
+df.info
+df.info()
+
 ```
