@@ -48,3 +48,9 @@ df.to_csv(path)
 |int64|int|Numeric characters|
 |float64|float|Numeric characters with decimals|
 |datetime64, timedelta[ns]|N/A (but see datetime module in Python's standard library)|time data|
+# Why check data types? 
+There are two reasons to check data types in a data set:
+* **potential info and type mismatch**. 
+    * Pandas automatically assigns types based on the encoding it to text from the original data table. For a number of reasons, this assignment may be incorrect. For example, it should be awkward if the car price column, which we should expect to contain continuous numeric numbers, is assigned the data type of object. It would be more natural for it to have the float type. Jerry may need to manually change the date type to float. 
+* **compatibility with python methods**
+    * The second reason is that allows an experienced data scientist to see which Python functions can be applied to a specific column. For example, some math functions can only be applied to numerical data. If these functions are applied to non-numerical data, an error may result. 
