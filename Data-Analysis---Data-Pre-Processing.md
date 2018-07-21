@@ -21,8 +21,10 @@ In Python, we usually perform operations along columns. Each row of the column r
     * check if the person or group that collected the data can go back and find what the actual value should be
 * **Drop the missing values** 
     * drop the variable
-    * drop the data entry - If you don't have a lot of observations with missing data, usually dropping the particular entry is the best.
-* **Replace the missing values** -  If you're removing data, you want to look to do something that has the least amount of impact. Replacing data is better since no data is wasted. However, it is less accurate since we need to replace missing data with a guess of what the data should be.
+    * drop the data entry 
+- If you don't have a lot of observations with missing data, usually dropping the particular entry is the best.
+* **Replace the missing values** 
+        * If you're removing data, you want to look to do something that has the least amount of impact. Replacing data is better since no data is wasted. However, it is less accurate since we need to replace missing data with a guess of what the data should be.
     * replace it with an average (of similar datapoints) 
         *  An example, suppose we have some entries that have missing values for the normalized losses column and the column average for entries with data is 4500.  While there is no way for us to get an accurate guess of what the missing value is under the normalized losses column should have been, you can approximate their values using the average value of the column 4500.
     * replace it by frequency
@@ -30,3 +32,51 @@ In Python, we usually perform operations along columns. Each row of the column r
     * replace it based on other functions
         *  This is usually because the data gathered knows something additional about the missing data. For example, he may know that the missing values tend to be old cars and the normalized losses of old cars are significantly higher than the average vehicle
 * Leave it as missing data
+## Drop missing Values dataframes.dropna()
+```
+df.dropna(axis=0) // drops the entire row
+df.dropna(axis=1) // drops the entire column
+df.dropna(subset=["price"], axis=0, inplace = True) // Allows the modification to be done on the data set directly, means writes the result back into the data frame. Equal to below line of code
+df = df.dropna(subset=["Price"], axis=0)
+```
+## Replace missing Values df.replace(missing_value, new_value)
+```
+# Replace missing value by average value
+mean = df["normalized-looses"].mean()
+df["normalized-losses"].replace(np.nan, mean)
+```
+# Data Formatting
+* Data are usually collected from different places and stored in different formats
+* Bringing data into a common standart of expression allows users to make meaningful comparion
+    * Non-formatted:
+        * confusing
+        * hard to aggregate
+        * hard to compare
+    * Formatted
+        * more clear
+        * easy to aggregate
+        * easy to compare
+* For example, people may use different expressions to represent New York City, such as **New york**, **NY**, **N.Y.**, and **New York**. Sometimes, this unclean data is a good thing to see. For example, if you're looking at the different ways people tend to write New York, then this is exactly the data that you want. Or if you're looking for ways to spot fraud, perhaps writing N.Y. is more likely to predict an anomaly than if someone wrote out New York in full. But perhaps more often than not, we just simply want to treat them all as the same entity or format to make statistical analyses easier down the road.
+## Applying calculations to an entire column
+* Convert "mpg" (city-miles per gallon) to "L/100km" (city-liters per 100 kilometers) in Car dataset
+```
+df["city-mpg"] = 235/df["city-mpg"]
+df.rename(columns={"city_mpg":"city-L/100km"}, inplace=True)
+```
+## Incorrect data types
+* Sometimes the wrong data type is assigned to a feature
+df["price"].tail(5)
+* There are mmany data types in pandas
+    * Object: "A", "Hello"...
+    * Int64: 1,3,5
+    * Float64: 2.123,632.31,0.12
+## Correcting data types
+To identify data types:
+    * Use dataframe.dtypes() to identify data type
+To convert data types:
+    * Use dataframe.astype() to convert data type
+Example: convert data type to integer in column "price"
+```
+df["price"] = df["price"].astype("int")   // using int for the price column
+df["price"] = df["price"].astype("float") // using float for the price column
+```
