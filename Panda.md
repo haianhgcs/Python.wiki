@@ -54,3 +54,16 @@ There are two reasons to check data types in a data set:
     * Pandas automatically assigns types based on the encoding it to text from the original data table. For a number of reasons, this assignment may be incorrect. For example, it should be awkward if the car price column, which we should expect to contain continuous numeric numbers, is assigned the data type of object. It would be more natural for it to have the float type. Jerry may need to manually change the date type to float. 
 * **compatibility with python methods**
     * The second reason is that allows an experienced data scientist to see which Python functions can be applied to a specific column. For example, some math functions can only be applied to numerical data. If these functions are applied to non-numerical data, an error may result. 
+In pandas, we use dataframe.dtypes to check data types
+```
+df.dtypes
+```
+To learn about the distribution of data in each column, we use dataframe.describe()
+```
+df.describe()              // Return a statistical summary
+df.describe(include="all") // provides full summary statistics
+```
+Get a concise summary of your DataFrame
+```
+df.info // show the top 30 rows and bottom 30 rows of the DataFrame
+```
