@@ -176,3 +176,17 @@ Both low peak RPM and high values of peak RPM have low and high prices. Therefor
 * Strong Correlation
    * Correlation coefficient close to 1 or -1
     * P value less than 0.001
+
+## Pearson Correlation - Example
+```
+Pearson_coef,p_value=stats.personr[['horsepower'],df['price']]
+```
+* **Pearson correlation**: 0.81
+* **P-value**: 9.35e-48
+We can see that the correlation coefficient is approximately.8, and this is close to 1. So there is a strong positive correlation. We can also see that the P-value is very small, much smaller than.001. And so we can conclude that we are certain about the strong positive correlation.
+
+Taking all variables into account, we can now create a heatmap that indicates the correlation between each of the variables with one another. 
+
+![Heat map](https://github.com/haianhgcs/Python/blob/master/Wiki/images/heatMapForPersonrCorrelation.png "Correlation between all variable and price")
+
+The color scheme indicates the Pearson correlation coefficient, indicating the strength of the correlation between two variables. We can see a diagonal line with a dark red color, indicating that all the values on this diagonal are highly correlated. This makes sense because when you look closer, the values on the diagonal are the correlation of all variables with themselves, which will be always 1. This correlation heatmap gives us a good overview of how the different variables are related to one another and, most importantly, how these variables are related to price. 
