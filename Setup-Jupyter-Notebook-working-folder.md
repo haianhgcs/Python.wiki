@@ -5,8 +5,8 @@ Open Jupyter terminar and type this:
 jupyter notebook --generate-config
 ```
 2. Update configuration file
-2.1. Search for **C:\Users\your_username\.jupyter** folder, and right click to edit the jupyter_notebook_config.py
-2.2. Search for **#c.NotebookApp.notebook_dir =''** then modify it
+* Search for **C:\Users\your_username\.jupyter** folder, and right click to edit the jupyter_notebook_config.py
+* Search for **#c.NotebookApp.notebook_dir =''** then modify it
 ```
 c.NotebookApp.notebook_dir = 'C:\\Users\\username\\Python Projects'
 ```
