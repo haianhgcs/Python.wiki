@@ -60,7 +60,7 @@ Use Panda dataframe.Groupby() method:
 * Group data into categories
 * Single or multiple variables
 
-```
+```python
 df_test = df[''drive-wheels', 'body-style', 'price']
 df_grp = df_test.groupby(['drive-wheels','body-style'], as_index=False).mean()
 df_grp
@@ -71,7 +71,7 @@ df_pivot = df_grp.pivot(index='drive-wheels', column='body-style')
 ![Pivot](https://github.com/haianhgcs/Python/blob/master/Wiki/images/pivot.PNG "Pivot")
 ## Heat map
 Plot target variable over multiple variables
-```
+```python
 plt.pcolor(df_pivot, cmap="RdBBu')
 plt.colorbar()
 plt.show()
@@ -81,15 +81,41 @@ plt.show()
 # Analysis of Variance (ANOVA)
 * Statistical comparison of groups
 * Example: average price of difference verhicle makes
-
+Assume that we want to analyze a categorical variable and see the correlation among different categories. For example, consider the car data set. The question we may ask is **how different categories of the make feature**, as a categorical variable, **has impact on the price**?  The diagram shows the average price of different vehicle makes. 
+![Heat map](https://github.com/haianhgcs/Python/blob/master/Wiki/images/avgDiagram.PNG "Heat map")
+We do see a trend of increasing princes as we move right along the graph. But which category in the make feature has the most, and which one has the least impact on the car price prediction?
+As we can see from the bar chart, we expect a small F-score between Hondas and Subaru because there is a small difference between the average prices. On the other hand, we can expect a large F-value between Hondas and Jaguars. Because the differences between the prices is very significant. However from this chart, we do not know the exact variances. So let's perform an ANOVA test to see if our intuition is correct. 
 ## ANOVA
-* ANalysis Of Variance (ANOVA)
+* **AN**alysis **O**f **VA**riance (ANOVA)
 * Why do we perform ANOVA?
     * Finding correlation between different groups of a categorical variable
-* What we obtain from ANOVA?
-    * F-test score: variation between sample group means divided by variation within sample group
-    * p-value: confidence degree
+        *  According to the car data set, we can use ANOVA to see if **there is any difference in mean price for the different car make, such as Subaru and Honda**
+* What we obtain from ANOVA? The ANOVA test returns two values:
+    * **F-test score**: variation between sample group means divided by variation within sample group (or the ratio of variation between the group's mean over the variation within each of the sample groups.)
+    * **p-value**: confidence degree
 
 ## ANOVA - F-test
-Small F imply poor correlation between variable categories and target variable
+* Small F imply poor correlation between variable categories and target variable
 ![F-test](https://github.com/haianhgcs/Python/blob/master/Wiki/images/ftest.PNG "F-test")
+Because as we can see, the variation of the prices in each group of data is way larger than the differences between the average values of each group.
+Looking at this diagram, assume that Group 1 is Honda and Group 2 is Subaru. Both are the make feature categories. Since the F-score is small, the correlation between price as the target variable and the groupings is weak. 
+
+* Large F imply strong correlation between variable categories and target variable
+![F-test](https://github.com/haianhgcs/Python/blob/master/Wiki/images/ftestL.PNG "F-test")
+The variation between the averages of the two groups is comparable to the variations within the two groups. 
+Assume that Group 1 is Jaguar and Group 2 is Honda. Both are the make feature categories. Since the F-score is large, that's the correlation is strong in this case. 
+
+ANOVA between "Honda" and "Subaru"
+```python
+df_anova=df[["make","price"]]
+grouped_anova=df_anova.groupb([["make"]])
+anova_results_1=starts.f_oneway(grouped_anova.get_group("honda")["price"], grouped_anova.get_group("subaru")["price"])
+```
+ANOVA results: F=0.19744031275, p=F_onewayresult(statistic=0.1974430127), pvalue=0.660947824)
+
+```python
+anova_results_1=starts.f_oneway(grouped_anova.get_group("honda")["price"], grouped_anova.get_group("jaguar")["price"])
+```
+ANOVA results: F=0.19744031275, p=F_onewayresult(statistic=400.92589), pvalue=1.05861)
+
+**All in all, we can say that there is a strong correlation between a categorical variable and other variables, if the ANOVA test gives us a large F-test value and a small p-value.**
