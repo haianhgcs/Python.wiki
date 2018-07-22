@@ -51,5 +51,30 @@ plt.title("Scatterplot of Engine Size vs Price")
 plt.xlable("Engine Size")
 plt.ylable("Price")
 ```
-![Box Plots](https://github.com/haianhgcs/Python/blob/master/Wiki/images/scatterPlots.PNG "Box Plots")
+![Scatter Plots](https://github.com/haianhgcs/Python/blob/master/Wiki/images/scatterPlots.PNG "Scatter Plots")
 From the scatter plot, we see that as the engine size goes up the price of the car also goes up. This is giving us an initial indication that there is a positive linear relationship between these two variables. 
+# GroupBy data
+Assume you want to know, is there any relationship between the different types of drive system, forward, rear, and four-wheel drive, and the price of the vehicles? If so, which type of drive system adds the most value to a vehicle? It would be nice if we could group all the data by the different types of drive wheels and compare the results of these different drive wheels against each other.
+Use Panda dataframe.Groupby() method:
+* Can be applied on categorical variables
+* Group data into categories
+* Single or multiple variables
+
+```
+df_test = df[''drive-wheels', 'body-style', 'price']
+df_grp = df_test.groupby(['drive-wheels','body-style'], as_index=False).mean()
+df_grp
+```
+## Pivot()
+* One variable displayed along the columns and the other variable displayed along the rows
+df_pivot = df_grp.pivot(index='drive-wheels', column='body-style')
+![Pivot](https://github.com/haianhgcs/Python/blob/master/Wiki/images/pivot.PNG "Pivot")
+## Heat map
+Plot target variable over multiple variables
+```
+plt.pcolor(df_pivot, cmap="RdBBu')
+plt.colorbar()
+plt.show()
+```
+![Heat map](https://github.com/haianhgcs/Python/blob/master/Wiki/images/heatMap.PNG "Heat map")
+
