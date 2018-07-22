@@ -225,3 +225,166 @@ To
 |0|1|
 |1|0|
 |1|0|
+
+```python
+import pandas as pd
+
+# Reading the data set from the URR and add the related headers
+filename = 'https://archive.ics.uci.edu/ml/machine-learning-databases/autos/imports-85.data'
+headers = ["symboling","normalized-losses","make","fuel-type","aspiration", "num-of-doors","body-style","drive-wheels","engine-location","wheel-base","length","width","height","curb-weight","engine-type","num-of-cylinders", "engine-size","fuel-system","bore","stroke","compression-ratio","horsepower","peak-rpm","city-mpg","highway-mpg","price"]
+
+# Load the data from the web address
+df = pd.read_csv(filename, names = headers)
+
+# To see what the data set looks like, we'll use the head() method.
+df.head()
+
+# How to work with missing data:
+# Steps for working with missing data:
+# - Identify missing data
+# - Deal with missing data
+# - Correct data format
+
+# replace "?" to NaN
+df.replace("?", np.nan, inplace = True)
+df.head(5)
+
+# To identify these missing values
+# .isnull()
+# .notnull()
+missing_data = df.isnull()
+missing_data.head(5)
+
+# Count missing values in each column
+```python
+for column in missing_data.columns.values.tolist():
+    print(column)
+    print (missing_data[column].value_counts())
+    print("")
+```
+# Based on the summary above, each column has 205 rows of data, with seven columns containing missing data:
+
+# "normalized-losses": 41 missing data
+# "num-of-doors": 2 missing data
+# "bore": 4 missing data
+# "stroke" : 4 missing data
+# "horsepower": 2 missing data
+# "peak-rpm": 2 missing data
+# "price": 4 missing data
+
+# Replace by mean:
+
+# - "normalized-losses": 41 missing data, replace them with mean
+avg_1 = df["normalized-losses"].astype("float").mean(axis = 0)
+df["normalized-losses"].replace(np.nan, avg_1, inplace = True)
+
+#- "stroke": 4 missing data, replace them with mean
+avg_3 = df["stroke"].astype('float').mean(axis=0)
+df["stroke"].replace(np.nan, avg_3, inplace=True)
+
+#- "bore": 4 missing data, replace them with mean
+avg_2=df['bore'].astype('float').mean(axis=0)
+df['bore'].replace(np.nan, avg_2, inplace= True)
+
+#- "horsepower": 2 missing data, replace them with mean
+avg_4=df['horsepower'].astype('float').mean(axis=0)
+df['horsepower'].replace(np.nan, avg_4, inplace= True)
+
+#- "peak-rpm": 2 missing data, replace them with mean
+avg_4=df["peak-rpm"].astype('float').mean(axis=0)
+df["peak-rpm"].replace(np.nan, avg_4, inplace= True)
+
+# Replace by frequency:
+#- "num-of-doors": 2 missing data, replace them with "four". 
+#    * Reason: 84% sedans is four doors. Since four doors is most frequent, it is most likely to 
+df['num-of-doors'].value_counts()           // see which values are present in a particular column
+df['num-of-doors'].value_counts().idxmax()  // Automatically calculate the most common type
+# replace the missing 'num-of-doors' values by the most frequent 
+df["num-of-doors"].replace(np.nan, "four", inplace = True)
+
+
+# Drop the whole row:
+#- "price": 4 missing data, simply delete the whole row
+#    * Reason: price is what we want to predict. Any data entry without price data cannot be used for prediction; therefore they are not useful to us
+# simply drop whole row with NaN in "price" column
+df.dropna(subset=["price"], axis=0, inplace = True)
+
+# reset index, because we droped two rows
+df.reset_index(drop = True, inplace = True)
+
+# Correct data format
+df.dtypes   //  list the data types for each column
+# Convert data types to proper format
+df[["bore", "stroke"]] = df[["bore", "stroke"]].astype("float")
+df[["normalized-losses"]] = df[["normalized-losses"]].astype("int")
+df[["price"]] = df[["price"]].astype("float")
+df[["peak-rpm"]] = df[["peak-rpm"]].astype("float")
+print("Done")
+# list the columns after the conversion
+df.dtypes
+# transform mpg to L/100km by mathematical operation (235 divided by mpg)
+df['city-L/100km'] = 235/df["city-mpg"]
+
+# check your transformed data 
+df.head()
+
+# transform mpg to L/100km by mathematical operation (235 divided by mpg)
+df["highway-mpg"] = 235/df["highway-mpg"]
+
+# rename column name from "highway-mpg" to "highway-L/100km"
+df.rename(columns={'"highway-mpg"':'highway-L/100km'}, inplace=True)
+
+# check your transformed data 
+df.head()
+
+# replace (origianl value) by (original value)/(maximum value)
+df['length'] = df['length']/df['length'].max()
+df['width'] = df['width']/df['width'].max()
+df['height'] = df['height']/df['height'].max() 
+# show the scaled columns
+df[["length","width","height"]].head()
+
+# Convert data to correct format:
+df["horsepower"]=df["horsepower"].astype(float, copy=True)
+
+# We would like four bins of equal size bandwidth. The fourth is because the function "cut" includes the rightmost value
+binwidth = (max(df["horsepower"])-min(df["horsepower"]))/4
+# build a bin array with a minimum value to a maximum value, with bandwidth calculated above. The bins will be values used to determine when one bin ends and another begins:
+bins = np.arange(min(df["horsepower"]), max(df["horsepower"]), binwidth)
+bins
+# We apply the function "cut" to determine what each value of "df['horsepower']" belongs to.
+df['horsepower-binned'] = pd.cut(df['horsepower'], bins, labels=group_names,include_lowest=True )
+df[['horsepower','horsepower-binned']].head(20)
+
+# Bins visualization
+%matplotlib inline
+import matplotlib as plt
+from matplotlib import pyplot
+
+a = (0,1,2)
+
+# draw historgram of attribute "horsepower" with bins = 3
+plt.pyplot.hist(df["horsepower"], bins = 3)
+
+# set x/y labels and plot title
+plt.pyplot.xlabel("horsepower")
+plt.pyplot.ylabel("count")
+plt.pyplot.title("horsepower bins")
+
+# Indicator variable (or dummy variable)
+df.columns
+
+dummy_variable_1 = pd.get_dummies(df["fuel-type"])
+dummy_variable_1.head()
+
+dummy_variable_1.rename(columns={'fuel-type-diesel':'gas', 'fuel-type-diesel':'diesel'}, inplace=True)
+dummy_variable_1.head()
+
+# merge data frame "df" and "dummy_variable_1" 
+df = pd.concat([df, dummy_variable_1], axis=1)
+
+# drop original column "fuel-type" from "df"
+df.drop("fuel-type", axis = 1, inplace=True)
+
+df.to_csv('clean_df.csv')
+```
