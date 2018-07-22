@@ -78,3 +78,18 @@ plt.show()
 ```
 ![Heat map](https://github.com/haianhgcs/Python/blob/master/Wiki/images/heatMap.PNG "Heat map")
 
+# Analysis of Variance (ANOVA)
+* Statistical comparison of groups
+* Example: average price of difference verhicle makes
+
+## ANOVA
+* ANalysis Of Variance (ANOVA)
+* Why do we perform ANOVA?
+    * Finding correlation between different groups of a categorical variable
+* What we obtain from ANOVA?
+    * F-test score: variation between sample group means divided by variation within sample group
+    * p-value: confidence degree
+
+## ANOVA - F-test
+Small F imply poor correlation between variable categories and target variable
+![F-test](https://github.com/haianhgcs/Python/blob/master/Wiki/images/ftest.PNG "F-test")
