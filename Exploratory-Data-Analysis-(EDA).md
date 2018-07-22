@@ -119,3 +119,44 @@ anova_results_1=starts.f_oneway(grouped_anova.get_group("honda")["price"], group
 ANOVA results: F=0.19744031275, p=F_onewayresult(statistic=400.92589), pvalue=1.05861)
 
 **All in all, we can say that there is a strong correlation between a categorical variable and other variables, if the ANOVA test gives us a large F-test value and a small p-value.**
+
+# Correlation
+## What is Correlation?
+Correlation is a statistical metric for measuring to what extent different variables are interdependent. In other words, when we look at two variables over time, if one variable changes how does this affect change in the other variable?
+
+* Measures to what extent different variables are interdependent
+* For example:
+    * Lung cancer -> Smoking
+        * Smoking is known to be correlated to lung cancer. Since you have a higher chance of getting lung cancer if you smoke
+    * Rain -> Umbrella
+        * There is a correlation between **umbrella** and **rain** variables where more precipitation means more people use umbrellas. Also, if it doesn't **rain** people would not carry **umbrellas**. 
+
+* Correlation doesn't imply causation
+    *  In fact, we can say that umbrella and rain are correlated but we would not have enough information to say whether the umbrella caused the rain or the rain caused the umbrella.
+
+## Correlation - Positive Linear Relationship
+Let's look at the correlation between engine size and price.
+This time we'll visualize these two variables using a scatter plot and an added linear line called a **regression line**, which indicates the relationship between the two. The main goal of this plot is to see whether the **engine size** has any impact on the **price**.
+```python
+sns.regplot(x="engin-size", y="prices", data=df)
+Plt.ylim(0,)
+```
+![Correlation between engine-size and price](https://github.com/haianhgcs/Python/blob/master/Wiki/images/correlation.png "Correlation between engine-size and price")
+In this example, you can see that the straight line through the data points is very steep which shows that there's a positive linear relationship between the two variables. With increase in values of engine size, values of price go up as well and the slope of the line is positive. So there is a positive correlation between engine size and price.
+
+## Correlation - Negative Linear Relationship
+Let's look at the relationship between **highway miles** per gallon to see its impact on the car **price**
+```python
+sns.regplot(x="highway-mpg", y="prices", data=df)
+plt.ylim(0,)
+```
+![Correlation between highway-mpg and price](https://github.com/haianhgcs/Python/blob/master/Wiki/images/correlation.png "Correlation between engine-size and price")
+As we can see in this plot, when highway miles per gallon value goes up the value price goes down. Therefore there is a negative linear relationship between highway miles per gallon and price. Although this relationship is negative the slope of the line is steep which means that the highway miles per gallon is still a good predictor of price. These two variables are said to have a negative correlation. 
+
+## Correlation - Week correlation
+```python
+sns.regplot(x="peak-rmp", y="prices", data=df)
+plt.ylim(0,)
+```
+![Correlation between peak-rmp and price](https://github.com/haianhgcs/Python/blob/master/Wiki/images/correlationWeak.PNG "Correlation between engine-size and price")
+Both low peak RPM and high values of peak RPM have low and high prices. Therefore, we cannot use RPM to predict the values. 
