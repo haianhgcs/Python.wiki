@@ -256,12 +256,11 @@ missing_data = df.isnull()
 missing_data.head(5)
 
 # Count missing values in each column
-```python
 for column in missing_data.columns.values.tolist():
     print(column)
     print (missing_data[column].value_counts())
     print("")
-```
+
 # Based on the summary above, each column has 205 rows of data, with seven columns containing missing data:
 
 # "normalized-losses": 41 missing data
