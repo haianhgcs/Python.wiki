@@ -160,3 +160,19 @@ plt.ylim(0,)
 ```
 ![Correlation between peak-rmp and price](https://github.com/haianhgcs/Python/blob/master/Wiki/images/correlationWeak.PNG "Correlation between engine-size and price")
 Both low peak RPM and high values of peak RPM have low and high prices. Therefore, we cannot use RPM to predict the values. 
+# Pearson Correlation
+* Measure the strength of the correlation between two features
+    * Correlation coefficient
+    * P-value
+* Correlation coefficient
+    * Close to +1: large Positive relationship
+    * Close to -1: large Negative relationship
+    * Close to 0: No relationship
+* P-value
+    * P-value < 0.001 Strong certainty in the result
+    * P-value < 0.05  Moderate certainty in the result
+    * P-value < 0.1   Weak certainty in the result
+    * P-value > 0.1   No certainty in the result
+* Strong Correlation
+   * Correlation coefficient close to 1 or -1
+    * P value less than 0.001
